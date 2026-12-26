@@ -1,6 +1,6 @@
 import 'package:example/ScreenTwo.dart';
 import 'package:flutter/material.dart';
-import 'package:focused_menu/focused_menu.dart';
+import 'package:focused_menu_ce/focused_menu.dart';
 
 class Example1 extends StatefulWidget {
   @override

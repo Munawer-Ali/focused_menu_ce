@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:focused_menu/focused_menu.dart';
+import 'package:focused_menu_ce/focused_menu.dart';
 
 class Example2 extends StatefulWidget {
   const Example2({Key? key}) : super(key: key);

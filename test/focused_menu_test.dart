@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focused_menu/focused_menu.dart';
+import 'package:focused_menu_ce/focused_menu.dart';
 
 List<FocusedMenuItem> _items(List<String> log) => [
       FocusedMenuItem(

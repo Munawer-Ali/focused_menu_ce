@@ -1,8 +1,8 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:focused_menu/src/models/focused_menu_item.dart';
-import 'package:focused_menu/src/widgets/toolbar_actions.dart';
+import 'package:focused_menu_ce/src/models/focused_menu_item.dart';
+import 'package:focused_menu_ce/src/widgets/toolbar_actions.dart';
 
 class FocusedMenuDetails extends StatelessWidget {
   final List<FocusedMenuItem> menuItems;

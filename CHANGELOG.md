@@ -1,3 +1,16 @@
+## [1.1.0]
+
+First release as `focused_menu_ce`, a maintained fork of `focused_menu` 1.0.5.
+
+* Includes the unreleased work from the original repository: `FocusedMenuHolderController`, `toolbarActions`, `onOpened`/`onClosed`, `trailing` widget, optional `onPressed`.
+* `modals.dart` and `FocusedMenuItem.trailingIcon` from 1.0.x still work (deprecated).
+* Menu is positioned relative to the navigator it opens in, so it lines up inside nested navigators.
+* Menu is kept on screen horizontally.
+* `controller.close()` does nothing when the menu is already closed (it used to pop the page); new `controller.isOpened`.
+* Translucent `blurBackgroundColor` values are respected.
+* New `useRootNavigator` option.
+* Requires Dart 3.6 / Flutter 3.27.
+
 ## [1.0.0] - June 18, 2020
 
 * Add Focused Menu to Any Widget you Want

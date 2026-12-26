@@ -24,6 +24,13 @@ class FocusedMenuDetails extends StatelessWidget {
   /// Enable scroll in menu.
   final bool enableMenuScroll;
 
+  Color get _backdropColor {
+    final color = blurBackgroundColor ?? Colors.black;
+    // An opaque color gets the default 70% opacity, a translucent one is
+    // used as given.
+    return color.a == 1.0 ? color.withValues(alpha: 0.7) : color;
+  }
+
   const FocusedMenuDetails(
       {Key? key,
       required this.menuItems,
@@ -44,16 +51,23 @@ class FocusedMenuDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
+    return LayoutBuilder(
+      builder: (context, constraints) => _build(context, constraints.biggest),
+    );
+  }
 
+  Widget _build(BuildContext context, Size size) {
     final maxMenuHeight = size.height * 0.45;
     final listHeight = menuItems.length * (itemExtent ?? 50.0);
 
     final maxMenuWidth = menuWidth ?? (size.width * 0.70);
     final menuHeight = listHeight < maxMenuHeight ? listHeight : maxMenuHeight;
-    final leftOffset = (childOffset.dx + maxMenuWidth) < size.width
+    final preferredLeft = (childOffset.dx + maxMenuWidth) < size.width
         ? childOffset.dx
         : (childOffset.dx - maxMenuWidth + childSize!.width);
+    final leftOffset = maxMenuWidth >= size.width
+        ? 0.0
+        : preferredLeft.clamp(0.0, size.width - maxMenuWidth);
     final topOffset = (childOffset.dy + menuHeight + childSize!.height) <
             size.height - bottomOffsetHeight!
         ? childOffset.dy + childSize!.height + menuOffset!
@@ -72,8 +86,7 @@ class FocusedMenuDetails extends StatelessWidget {
                   filter: ImageFilter.blur(
                       sigmaX: blurSize ?? 4, sigmaY: blurSize ?? 4),
                   child: Container(
-                    color:
-                        (blurBackgroundColor ?? Colors.black).withOpacity(0.7),
+                    color: _backdropColor,
                   ),
                 )),
             Positioned(

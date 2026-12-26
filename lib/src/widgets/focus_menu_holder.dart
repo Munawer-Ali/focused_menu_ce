@@ -4,22 +4,21 @@ import 'package:focused_menu/src/widgets/focused_menu_datails.dart';
 
 class FocusedMenuHolderController {
   late _FocusedMenuHolderState _widgetState;
-  bool _isOpened = false;
 
   void _addState(_FocusedMenuHolderState widgetState) {
     this._widgetState = widgetState;
   }
 
+  /// Whether the menu is currently shown.
+  bool get isOpened => _widgetState._menuRoute?.isActive ?? false;
+
   void open() {
     _widgetState.openMenu(_widgetState.context);
-    _isOpened = true;
   }
 
+  /// Closes the menu if it is open. Does nothing if it was already closed.
   void close() {
-    if (_isOpened) {
-      Navigator.pop(_widgetState.context);
-      _isOpened = false;
-    }
+    _widgetState.closeMenu();
   }
 }
 
@@ -49,6 +48,9 @@ class FocusedMenuHolder extends StatefulWidget {
   final VoidCallback? onOpened;
   final VoidCallback? onClosed;
 
+  /// Open the menu on the root navigator instead of the nearest one.
+  final bool useRootNavigator;
+
   const FocusedMenuHolder({
     Key? key,
     required this.child,
@@ -69,10 +71,11 @@ class FocusedMenuHolder extends StatefulWidget {
     this.controller,
     this.onOpened,
     this.onClosed,
+    this.useRootNavigator = false,
   }) : super(key: key);
 
   @override
-  _FocusedMenuHolderState createState() => _FocusedMenuHolderState(controller);
+  _FocusedMenuHolderState createState() => _FocusedMenuHolderState();
 }
 
 class _FocusedMenuHolderState extends State<FocusedMenuHolder> {
@@ -80,17 +83,41 @@ class _FocusedMenuHolderState extends State<FocusedMenuHolder> {
   Offset childOffset = Offset(0, 0);
   Size? childSize;
 
-  _FocusedMenuHolderState(FocusedMenuHolderController? _controller) {
-    if (_controller != null) {
-      _controller._addState(this);
+  Route<void>? _menuRoute;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.controller?._addState(this);
+  }
+
+  @override
+  void didUpdateWidget(FocusedMenuHolder oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.controller != oldWidget.controller) {
+      widget.controller?._addState(this);
     }
   }
 
-  void _getOffset() {
+  void closeMenu() {
+    final route = _menuRoute;
+    if (route == null || !route.isActive) {
+      return;
+    }
+    if (route.isCurrent) {
+      route.navigator!.pop();
+    } else {
+      route.navigator!.removeRoute(route);
+    }
+  }
+
+  void _getOffset(NavigatorState navigator) {
     RenderBox renderBox =
         containerKey.currentContext!.findRenderObject() as RenderBox;
     Size size = renderBox.size;
-    Offset offset = renderBox.localToGlobal(Offset.zero);
+    final overlayBox =
+        navigator.overlay?.context.findRenderObject() as RenderBox?;
+    Offset offset = renderBox.localToGlobal(Offset.zero, ancestor: overlayBox);
     setState(() {
       this.childOffset = Offset(offset.dx, offset.dy);
       childSize = size;
@@ -116,38 +143,46 @@ class _FocusedMenuHolderState extends State<FocusedMenuHolder> {
   }
 
   Future openMenu(BuildContext context) async {
-    _getOffset();
+    if (_menuRoute?.isActive ?? false) {
+      return;
+    }
+    final navigator =
+        Navigator.of(context, rootNavigator: widget.useRootNavigator);
+    _getOffset(navigator);
     widget.onOpened?.call();
 
-    await Navigator.push(
-      context,
-      PageRouteBuilder(
-        transitionDuration: widget.duration ?? Duration(milliseconds: 100),
-        pageBuilder: (context, animation, secondaryAnimation) {
-          animation = Tween(begin: 0.0, end: 1.0).animate(animation);
-          return FadeTransition(
-            opacity: animation,
-            child: FocusedMenuDetails(
-              itemExtent: widget.menuItemExtent,
-              menuBoxDecoration: widget.menuBoxDecoration,
-              child: widget.child,
-              childOffset: childOffset,
-              childSize: childSize,
-              menuItems: widget.menuItems,
-              blurSize: widget.blurSize,
-              menuWidth: widget.menuWidth,
-              blurBackgroundColor: widget.blurBackgroundColor,
-              animateMenu: widget.animateMenuItems ?? true,
-              bottomOffsetHeight: widget.bottomOffsetHeight ?? 0,
-              menuOffset: widget.menuOffset ?? 0,
-              toolbarActions: widget.toolbarActions,
-              enableMenuScroll: widget.enableMenuScroll,
-            ),
-          );
-        },
-        fullscreenDialog: true,
-        opaque: false,
-      ),
-    ).whenComplete(() => widget.onClosed?.call());
+    final route = _menuRoute = PageRouteBuilder<void>(
+      transitionDuration: widget.duration ?? Duration(milliseconds: 100),
+      pageBuilder: (context, animation, secondaryAnimation) {
+        animation = Tween(begin: 0.0, end: 1.0).animate(animation);
+        return FadeTransition(
+          opacity: animation,
+          child: FocusedMenuDetails(
+            itemExtent: widget.menuItemExtent,
+            menuBoxDecoration: widget.menuBoxDecoration,
+            child: widget.child,
+            childOffset: childOffset,
+            childSize: childSize,
+            menuItems: widget.menuItems,
+            blurSize: widget.blurSize,
+            menuWidth: widget.menuWidth,
+            blurBackgroundColor: widget.blurBackgroundColor,
+            animateMenu: widget.animateMenuItems ?? true,
+            bottomOffsetHeight: widget.bottomOffsetHeight ?? 0,
+            menuOffset: widget.menuOffset ?? 0,
+            toolbarActions: widget.toolbarActions,
+            enableMenuScroll: widget.enableMenuScroll,
+          ),
+        );
+      },
+      fullscreenDialog: true,
+      opaque: false,
+    );
+    await navigator.push(route).whenComplete(() {
+      if (_menuRoute == route) {
+        _menuRoute = null;
+      }
+      widget.onClosed?.call();
+    });
   }
 }

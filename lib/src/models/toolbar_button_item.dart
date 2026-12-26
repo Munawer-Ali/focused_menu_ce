@@ -5,5 +5,8 @@ class ToolbarButtonItem {
   Color? buttonIconColor;
   VoidCallback onPressed;
 
-  ToolbarButtonItem({required this.buttonIcon, this.buttonIconColor, required this.onPressed});
+  ToolbarButtonItem(
+      {required this.buttonIcon,
+      this.buttonIconColor,
+      required this.onPressed});
 }

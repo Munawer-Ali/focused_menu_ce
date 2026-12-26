@@ -9,7 +9,11 @@ class FocusedMenuItem {
   FocusedMenuItem({
     this.backgroundColor,
     required this.title,
-    this.trailing,
+    Widget? trailing,
+    @Deprecated('Use trailing instead.') Icon? trailingIcon,
     required this.onPressed,
-  });
+  }) : trailing = trailing ?? trailingIcon;
+
+  @Deprecated('Use trailing instead.')
+  Icon? get trailingIcon => trailing is Icon ? trailing as Icon : null;
 }

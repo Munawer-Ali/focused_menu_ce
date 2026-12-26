@@ -112,4 +112,29 @@ void main() {
         .toList();
     expect(colors, contains(Colors.black.withAlpha(51)));
   });
+
+  testWidgets('trailingIcon from focused_menu 1.0.x still shows',
+      (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: FocusedMenuHolder(
+            onPressed: () {},
+            menuItems: [
+              FocusedMenuItem(
+                title: const Text('Share'),
+                // ignore: deprecated_member_use_from_same_package
+                trailingIcon: const Icon(Icons.share),
+                onPressed: () {},
+              ),
+            ],
+            child: const SizedBox(width: 100, height: 50, child: Text('card')),
+          ),
+        ),
+      ),
+    ));
+    await tester.longPress(find.text('card'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.share), findsOneWidget);
+  });
 }

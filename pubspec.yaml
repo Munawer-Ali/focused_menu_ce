@@ -1,7 +1,7 @@
 name: focused_menu_ce
 description: >-
   Maintained fork of focused_menu. Long-press any widget to blur the screen and show a menu next to it. Fixes menu position and controller.close().
-version: 1.1.0
+version: 1.1.1
 repository: https://github.com/Munawer-Ali/focused_menu_ce
 issue_tracker: https://github.com/Munawer-Ali/focused_menu_ce/issues
 topics:

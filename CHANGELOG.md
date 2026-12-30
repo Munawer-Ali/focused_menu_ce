@@ -1,3 +1,8 @@
+## [1.1.1]
+
+* API docs for all public classes and members.
+* Shorter package description, formatting.
+
 ## [1.1.0]
 
 First release as `focused_menu_ce`, a maintained fork of `focused_menu` 1.0.5.

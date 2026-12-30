@@ -1,3 +1,8 @@
+## [1.1.2]
+
+* Imports `package:flutter/widgets.dart` wherever Material isn't needed, so the package analyzes cleanly on Flutter 3.47+ (Material moving to `material_ui`) and still supports older Flutter versions.
+* API docs for menu items, toolbar buttons and the library.
+
 ## [1.1.1]
 
 * API docs for all public classes and members.

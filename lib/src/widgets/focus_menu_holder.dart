@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:focused_menu_ce/src/models/focused_menu_item.dart';
 import 'package:focused_menu_ce/src/widgets/focused_menu_datails.dart';
 

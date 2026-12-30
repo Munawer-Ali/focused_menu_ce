@@ -4,8 +4,10 @@ import 'package:flutter/widgets.dart';
 class ToolbarButtonItem {
   /// Icon of the button.
   Icon buttonIcon;
+
   /// Icon color. Defaults to the icon's own color.
   Color? buttonIconColor;
+
   /// Called when the button is tapped.
   VoidCallback onPressed;
 

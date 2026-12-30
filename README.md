@@ -4,7 +4,7 @@
 
 A maintained fork of [focused_menu](https://pub.dev/packages/focused_menu) by Paras Jain (retroportalstudio). The last focused_menu release is 1.0.5 from March 2021; the controller and toolbar features on its GitHub were never published. This fork publishes them and fixes the bugs below.
 
-**Switching from focused_menu:** change the dependency to `focused_menu_ce: ^1.1.0` and imports from `package:focused_menu/...` to `package:focused_menu_ce/...`. The 1.0.x API still works (`modals.dart`, `trailingIcon`).
+**Switching from focused_menu:** change the dependency to `focused_menu_ce: ^1.1.3` and imports from `package:focused_menu/...` to `package:focused_menu_ce/...`. The 1.0.x API still works (`modals.dart`, `trailingIcon`).
 
 **What's fixed in this fork**
 - The menu no longer goes off the left edge of the screen for widgets in the middle of a wide screen
@@ -32,7 +32,7 @@ Fist install the dependency
 
 ```yaml
 dependencies:
-  focused_menu_ce: ^1.1.0
+  focused_menu_ce: ^1.1.3
 ```
 
 ### Import package

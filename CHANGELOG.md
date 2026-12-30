@@ -1,3 +1,7 @@
+## [1.1.4]
+
+* Screenshot on pub.dev and in the README, topics for pub.dev search.
+
 ## [1.1.3]
 
 * Formatting.
